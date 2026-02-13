@@ -1,38 +1,592 @@
-.App {
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+}
+
+/* ===== TITLE STYLES ===== */
+.title {
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ===== ENVELOPE WRAPPER ===== */
+.envelope-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* ===== ENVELOPE STYLES ===== */
+.envelope {
+  position: absolute;
+  width: 300px;
+  height: 200px;
+  background-color: #ff6b6b;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 2;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* PC Interactive Styles */
+@media (hover: hover) and (pointer: fine) {
+  .envelope:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .envelope:active {
+    transform: scale(0.98);
+  }
+}
+
+.envelope-flap {
+  position: absolute;
+  top: -50px;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-bottom: 50px solid #ff8787;
+  transition: transform 0.5s ease;
+  transform-origin: top;
+  z-index: 3;
+}
+
+.envelope-wrapper.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ff6b6b;
+  border-radius: 0 0 10px 10px;
+}
+
+.click-text {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  padding: 10px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
+/* ===== PAPER STYLES ===== */
+.paper {
+  position: absolute;
+  width: 280px;
+  min-height: 350px;
+  background-color: #fff5e6;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  transform: translateY(20px);
+  opacity: 0;
+  z-index: 1;
   pointer-events: none;
+  background-image: linear-gradient(#f8e1d4 1px, transparent 1px);
+  background-size: 100% 30px;
+  border: 1px solid #ffb6b6;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.envelope-wrapper.open .paper {
+  transform: translateY(-150px) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+/* PC Interactive Styles for Paper */
+@media (hover: hover) and (pointer: fine) {
+  .paper:hover {
+    transform: translateY(-152px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  .paper:active {
+    transform: translateY(-148px) scale(0.98);
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.paper-content {
+  text-align: center;
+  color: #b23b3b;
+}
+
+.paper-content h2 {
+  color: #ff4d4d;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.paper-content p {
+  margin: 15px 0;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+.signature {
+  margin-top: 25px;
+  font-style: italic;
+  color: #ff6b6b;
+}
+
+.hearts {
+  margin-top: 20px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+  font-size: 1.5rem;
+  animation: heartsFloat 2s ease-in-out infinite;
+}
+
+@keyframes heartsFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.hearts span {
+  animation: heartBeat 1s ease-in-out infinite;
+}
+
+.hearts span:nth-child(2) { animation-delay: 0.2s; }
+.hearts span:nth-child(3) { animation-delay: 0.4s; }
+.hearts span:nth-child(4) { animation-delay: 0.6s; }
+.hearts span:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.tap-close-hint {
+  font-size: 0.8rem;
+  color: #ff9999;
+  margin-top: 15px;
+  opacity: 0.8;
+  animation: hintPulse 2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.footer {
   color: white;
+  font-size: 1rem;
+  margin-top: 30px;
+  opacity: 0.9;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* ===== TABLET STYLES (768px - 1024px) ===== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .title {
+    font-size: 2.3rem;
   }
-  to {
-    transform: rotate(360deg);
+
+  .envelope {
+    width: 290px;
+    height: 190px;
+  }
+
+  .envelope-flap {
+    top: -45px;
+    border-left: 145px solid transparent;
+    border-right: 145px solid transparent;
+    border-bottom: 45px solid #ff8787;
+  }
+
+  .paper {
+    width: 270px;
+    min-height: 340px;
+  }
+
+  .envelope-wrapper.open .paper {
+    transform: translateY(-145px) scale(1);
+  }
+
+  /* Tablet Interactive Styles */
+  @media (hover: hover) and (pointer: fine) {
+    .envelope:hover {
+      transform: scale(1.03);
+    }
+
+    .paper:hover {
+      transform: translateY(-147px) scale(1.01);
+    }
+
+    .paper:active {
+      transform: translateY(-143px) scale(0.98);
+    }
+  }
+
+  /* Tablet Touch Styles */
+  @media (hover: none) and (pointer: coarse) {
+    .envelope:active {
+      transform: scale(0.97);
+    }
+
+    .paper:active {
+      transform: translateY(-143px) scale(0.97);
+    }
+  }
+}
+
+/* ===== MOBILE STYLES (up to 767px) ===== */
+@media (max-width: 767px) {
+  .title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+  
+  .envelope-wrapper {
+    min-height: 350px;
+  }
+
+  .envelope {
+    width: 260px;
+    height: 170px;
+  }
+  
+  .envelope-flap {
+    top: -40px;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-bottom: 40px solid #ff8787;
+  }
+  
+  .paper {
+    width: 240px;
+    min-height: 330px;
+    padding: 18px;
+  }
+  
+  .paper-content h2 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+  }
+  
+  .paper-content p {
+    font-size: 1rem;
+    margin: 12px 0;
+  }
+
+  .signature {
+    margin-top: 20px;
+  }
+
+  .hearts {
+    font-size: 1.3rem;
+    gap: 8px;
+  }
+  
+  .click-text {
+    font-size: 1rem;
+  }
+  
+  .envelope-wrapper.open .paper {
+    transform: translateY(-135px) scale(1);
+  }
+
+  .footer {
+    font-size: 0.9rem;
+    margin-top: 20px;
+  }
+
+  .tap-close-hint {
+    font-size: 0.7rem;
+    margin-top: 10px;
+  }
+
+  /* Mobile Touch Interactive Styles */
+  @media (hover: none) and (pointer: coarse) {
+    .envelope:active {
+      transform: scale(0.95);
+      transition: transform 0.1s ease;
+    }
+
+    .paper:active {
+      transform: translateY(-133px) scale(0.95);
+      transition: transform 0.1s ease;
+    }
+
+    /* Ripple effect for touch feedback */
+    .envelope:active::after,
+    .paper:active::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+      transform: translate(-50%, -50%) scale(0);
+      animation: mobileRipple 0.3s ease-out;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    @keyframes mobileRipple {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.8);
+        opacity: 0;
+      }
+    }
+  }
+}
+
+/* ===== SMALL MOBILE STYLES (up to 380px) ===== */
+@media (max-width: 380px) {
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .envelope {
+    width: 230px;
+    height: 150px;
+  }
+
+  .envelope-flap {
+    top: -35px;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-bottom: 35px solid #ff8787;
+  }
+
+  .paper {
+    width: 210px;
+    min-height: 310px;
+    padding: 15px;
+  }
+
+  .paper-content h2 {
+    font-size: 1.2rem;
+  }
+
+  .paper-content p {
+    font-size: 0.9rem;
+    margin: 10px 0;
+  }
+
+  .hearts {
+    font-size: 1.2rem;
+    gap: 6px;
+  }
+
+  .envelope-wrapper.open .paper {
+    transform: translateY(-125px) scale(1);
+  }
+
+  /* Small Mobile Touch Styles */
+  @media (hover: none) and (pointer: coarse) {
+    .paper:active {
+      transform: translateY(-123px) scale(0.95);
+    }
+  }
+}
+
+/* ===== LANDSCAPE MODE FOR MOBILE ===== */
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 900px) {
+  .app {
+    min-height: auto;
+    padding: 15px;
+  }
+
+  .title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .envelope-wrapper {
+    min-height: 250px;
+  }
+
+  .envelope {
+    width: 220px;
+    height: 130px;
+  }
+
+  .envelope-flap {
+    top: -30px;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 30px solid #ff8787;
+  }
+
+  .paper {
+    width: 200px;
+    min-height: 240px;
+    padding: 12px;
+  }
+
+  .paper-content h2 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .paper-content p {
+    font-size: 0.85rem;
+    margin: 6px 0;
+  }
+
+  .signature {
+    margin-top: 10px;
+  }
+
+  .hearts {
+    margin-top: 10px;
+    gap: 5px;
+    font-size: 1.1rem;
+  }
+
+  .envelope-wrapper.open .paper {
+    transform: translateY(-100px) scale(1);
+  }
+
+  .footer {
+    margin-top: 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Landscape Touch Styles */
+  @media (hover: none) and (pointer: coarse) {
+    .paper:active {
+      transform: translateY(-98px) scale(0.95);
+    }
+  }
+}
+
+/* ===== TOUCH DEVICE OPTIMIZATIONS ===== */
+@media (hover: none) and (pointer: coarse) {
+  /* Increase touch targets for better usability */
+  .envelope,
+  .paper {
+    cursor: default;
+  }
+
+  .click-text {
+    padding: 15px;
+  }
+
+  /* Disable hover effects on touch devices */
+  .envelope:hover,
+  .paper:hover {
+    transform: none;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* ===== HIGH REFRESH RATE DEVICES ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .envelope,
+  .paper,
+  .envelope-flap {
+    transition-duration: 0.3s;
+  }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: linear-gradient(135deg, #8b5a5b 0%, #b88b7c 100%);
+  }
+
+  .paper {
+    background-color: #fff5e6;
+    border-color: #ff8787;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .hearts,
+  .hearts span,
+  .tap-close-hint {
+    animation: none !important;
+  }
+  
+  .envelope,
+  .paper,
+  .envelope-flap {
+    transition: none !important;
+  }
+
+  .envelope:active::after,
+  .paper:active::after {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  body {
+    background: white;
+  }
+
+  .title,
+  .envelope-wrapper,
+  .footer {
+    display: none;
   }
 }
